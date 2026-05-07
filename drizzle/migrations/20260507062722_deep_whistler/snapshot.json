@@ -1,0 +1,427 @@
+{
+  "version": "2",
+  "dialect": "mssql",
+  "id": "3ada90c1-1034-4dd4-bf86-157daa57060a",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "ddl": [
+    {
+      "name": "category",
+      "entityType": "tables",
+      "schema": "dbo"
+    },
+    {
+      "name": "postCategory",
+      "entityType": "tables",
+      "schema": "dbo"
+    },
+    {
+      "name": "post",
+      "entityType": "tables",
+      "schema": "dbo"
+    },
+    {
+      "name": "userPreferences",
+      "entityType": "tables",
+      "schema": "dbo"
+    },
+    {
+      "name": "user",
+      "entityType": "tables",
+      "schema": "dbo"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": {
+        "seed": 1,
+        "increment": 1
+      },
+      "name": "id",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "category"
+    },
+    {
+      "type": "varchar(255)",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "name",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "category"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "postId",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "postCategory"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "categoryId",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "postCategory"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": {
+        "seed": 1,
+        "increment": 1
+      },
+      "name": "id",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "post"
+    },
+    {
+      "type": "varchar(255)",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "title",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "post"
+    },
+    {
+      "type": "real",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "averageRating",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "post"
+    },
+    {
+      "type": "datetime",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "createdAt",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "post"
+    },
+    {
+      "type": "datetime",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "updatedAt",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "post"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "authorId",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "post"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": {
+        "seed": 1,
+        "increment": 1
+      },
+      "name": "id",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "userPreferences"
+    },
+    {
+      "type": "bit",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "emailUpdates",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "userPreferences"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "userId",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "userPreferences"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": {
+        "seed": 1,
+        "increment": 1
+      },
+      "name": "id",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "user"
+    },
+    {
+      "type": "varchar(255)",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "name",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "user"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "age",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "user"
+    },
+    {
+      "type": "varchar(255)",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "email",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "user"
+    },
+    {
+      "type": "varchar(255)",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "role",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "user"
+    },
+    {
+      "columns": [
+        {
+          "value": "email",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "name": "emailIndex",
+      "entityType": "indexes",
+      "table": "user",
+      "schema": "dbo"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "name",
+        "age"
+      ],
+      "name": "uniqueNameAndAge",
+      "entityType": "uniques",
+      "table": "user",
+      "schema": "dbo"
+    },
+    {
+      "columns": [
+        "postId"
+      ],
+      "nameExplicit": false,
+      "schemaTo": "dbo",
+      "tableTo": "post",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "postCategory_postId_post_id_fk",
+      "entityType": "fks",
+      "table": "postCategory",
+      "schema": "dbo"
+    },
+    {
+      "columns": [
+        "categoryId"
+      ],
+      "nameExplicit": false,
+      "schemaTo": "dbo",
+      "tableTo": "category",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "postCategory_categoryId_category_id_fk",
+      "entityType": "fks",
+      "table": "postCategory",
+      "schema": "dbo"
+    },
+    {
+      "columns": [
+        "authorId"
+      ],
+      "nameExplicit": false,
+      "schemaTo": "dbo",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "post_authorId_user_id_fk",
+      "entityType": "fks",
+      "table": "post",
+      "schema": "dbo"
+    },
+    {
+      "columns": [
+        "userId"
+      ],
+      "nameExplicit": false,
+      "schemaTo": "dbo",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "userPreferences_userId_user_id_fk",
+      "entityType": "fks",
+      "table": "userPreferences",
+      "schema": "dbo"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "postId",
+        "categoryId"
+      ],
+      "name": "postCategory_pkey",
+      "entityType": "pks",
+      "table": "postCategory",
+      "schema": "dbo"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id"
+      ],
+      "name": "category_pkey",
+      "table": "category",
+      "schema": "dbo",
+      "entityType": "pks"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id"
+      ],
+      "name": "post_pkey",
+      "table": "post",
+      "schema": "dbo",
+      "entityType": "pks"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id"
+      ],
+      "name": "userPreferences_pkey",
+      "table": "userPreferences",
+      "schema": "dbo",
+      "entityType": "pks"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id"
+      ],
+      "name": "user_pkey",
+      "table": "user",
+      "schema": "dbo",
+      "entityType": "pks"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "email"
+      ],
+      "name": "user_email_key",
+      "schema": "dbo",
+      "table": "user",
+      "entityType": "uniques"
+    },
+    {
+      "column": "averageRating",
+      "nameExplicit": false,
+      "default": "((0))",
+      "name": "post_averageRating_default",
+      "entityType": "defaults",
+      "schema": "dbo",
+      "table": "post"
+    },
+    {
+      "column": "createdAt",
+      "nameExplicit": false,
+      "default": "(getdate())",
+      "name": "post_createdAt_default",
+      "entityType": "defaults",
+      "schema": "dbo",
+      "table": "post"
+    },
+    {
+      "column": "updatedAt",
+      "nameExplicit": false,
+      "default": "(getdate())",
+      "name": "post_updatedAt_default",
+      "entityType": "defaults",
+      "schema": "dbo",
+      "table": "post"
+    },
+    {
+      "column": "emailUpdates",
+      "nameExplicit": false,
+      "default": "((0))",
+      "name": "userPreferences_emailUpdates_default",
+      "entityType": "defaults",
+      "schema": "dbo",
+      "table": "userPreferences"
+    },
+    {
+      "column": "role",
+      "nameExplicit": false,
+      "default": "('BASIC')",
+      "name": "user_role_default",
+      "entityType": "defaults",
+      "schema": "dbo",
+      "table": "user"
+    }
+  ],
+  "renames": []
+}
